@@ -44,6 +44,8 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
+        env:
+          CHAQUOPY_PYTHON: python3
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK Artifact
@@ -51,7 +53,3 @@ jobs:
         with:
           name: TurboRingStudio-RedmiTurbo4Pro-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          - name: Build Debug APK
-     env:
-       CHAQUOPY_PYTHON: python3
-     run: gradle assembleDebug --no-daemon --stacktrace
